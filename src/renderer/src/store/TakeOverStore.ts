@@ -3,11 +3,13 @@ import { AppDesign } from "~/design/AppDesign.js";
 import MessageLogTakeOver from "~/components/takeovers/MessageLogTakeOver.vue";
 import AssetWizardTakeOver from "~/components/takeovers/AssetWizardTakeOver.vue";
 import DevToolsTakeOver from "~/components/takeovers/DevToolsTakeOver.vue";
+import PathwaysTakeOver from "~/components/takeovers/PathwaysTakeOver.vue";
 import FindAnythingTakeOver from "~/components/takeovers/FindAnythingTakeOver.vue";
 
 export enum TakeOverId {
     MessageLog,
     AssetWizard,
+    Pathways,
     DevTools,
     FindAnything,
 }
@@ -28,6 +30,11 @@ export const TakeOverConfig: Record<TakeOverId, TakeOverDef> = {
         name: "Create Asset",
         icon: AppDesign.Icons.TakeOver_AssetWizard,
         component: AssetWizardTakeOver,
+    },
+    [TakeOverId.Pathways]: {
+        name: "Configure Pathways",
+        icon: AppDesign.Icons.TakeOver_AssetWizard,
+        component: PathwaysTakeOver,
     },
     [TakeOverId.DevTools]: {
         name: "Developer Tools",

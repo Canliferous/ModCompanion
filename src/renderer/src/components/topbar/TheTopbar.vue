@@ -4,6 +4,7 @@
             <TopbarModcomp />
             <TopbarAssets />
             <TopbarTools />
+            <TopbarSettings />
 
             <USeparator orientation="vertical" class="mx-1 py-1" />
 
@@ -25,6 +26,7 @@
 import TopbarRun from "~/components/topbar/TopbarRun.vue";
 import TopbarTools from "~/components/topbar/TopbarTools.vue";
 import TopbarAssets from "~/components/topbar/TopbarAssets.vue";
+import TopbarSettings from "~/components/topbar/TopbarSettings.vue";
 import TopbarWorkspaces from "~/components/topbar/TopbarWorkspaces.vue";
 import TopbarSystemButtons from "~/components/topbar/TopbarSystemButtons.vue";
 import TopbarModcomp from "~/components/topbar/TopbarModcomp.vue";
