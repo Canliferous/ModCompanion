@@ -1,4 +1,4 @@
-import { ipcMain } from "electron";
+import { ipcMain, dialog } from "electron";
 import * as pathe from "pathe";
 import { IpcHelper } from "./MainApiHelper.js";
 
@@ -8,6 +8,29 @@ import { FileEntry } from "mod_companion_shared/SharedFileBrowser.js";
 
 export const FileBrowserApi = {
     register(): boolean {
+
+        ipcMain.handle(
+            Shared.Ipc.Channels.FileBrowser_SelectFolder,
+            async (): Promise<string | undefined> => {
+                const result = await dialog.showOpenDialog({
+                    properties: ["openDirectory"],
+                });
+
+                return result.canceled ? undefined : result.filePaths[0];
+            },
+        );
+
+        ipcMain.handle(
+            Shared.Ipc.Channels.FileBrowser_SelectFile,
+            async (): Promise<string | undefined> => {
+                const result = await dialog.showOpenDialog({
+                    properties: ["openFile"],
+                });
+
+                return result.canceled ? undefined : result.filePaths[0];
+            },
+        );
+
         ipcMain.on(
             Shared.Ipc.Channels.FileBrowser_BrowseToFileAction,
             (event: Electron.IpcMainEvent, path: Shared.Paths.Path): Promise<void> => {

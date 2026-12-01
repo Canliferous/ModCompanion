@@ -20,6 +20,8 @@ export const Channels = {
     FileBrowser_OpenAction: "filebrowser_open",
     FileBrowser_DirUpdatedEvent: "filebrowser_update_dir",
     FileBrowser_IndexUpdatedEvent: "filebrowser_update_index",
+    FileBrowser_SelectFolder: "filebrowser_select_folder",
+    FileBrowser_SelectFile: "filebrowser_select_file",
 
     FileReadString: "file_read_string",
     FileWriteString: "file_write_string",

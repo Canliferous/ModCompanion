@@ -41,6 +41,10 @@ contextBridge.exposeInMainWorld("electronAPI", {
                 Shared.Ipc.Channels.FileBrowser_IndexUpdatedEvent,
                 (e: IpcRendererEvent, index: Map<string, Shared.FileBrowser.FileEntry[]>) => callback(index),
             ),
+        selectFolder: () =>
+            ipcRenderer.invoke(Shared.Ipc.Channels.FileBrowser_SelectFolder),
+        selectFile: () =>
+            ipcRenderer.invoke(Shared.Ipc.Channels.FileBrowser_SelectFile),
     },
 
     file: {

@@ -2,7 +2,7 @@ import * as Shared from "mod_companion_shared";
 import { Stream } from "node:stream";
 import { FileEntry } from "mod_companion_shared/SharedFileBrowser.js";
 
-export {};
+export { };
 
 declare global {
     interface Window {
@@ -24,6 +24,9 @@ declare global {
                 listFiles: (dirPath: string) => Promise<Shared.FileBrowser.FileEntries>;
                 getFileEntry: (path: Shared.Paths.Path) => Promise<FileEntry | undefined>;
                 browseTo: (path: Shared.Paths.Path) => void;
+
+                selectFolder: () => Promise<string | undefined>;
+                selectFile: () => Promise<string | undefined>;
 
                 /**
                  * Open one or more files with their default application. To execute a binaries, use launchFile
