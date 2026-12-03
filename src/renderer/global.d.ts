@@ -66,6 +66,7 @@ declare global {
 
             config: {
                 get: () => Promise<Shared.AppConfig.AppConfig>;
+                save: (paths: Record<string, string>) => Promise<boolean>;
             };
 
             map: {

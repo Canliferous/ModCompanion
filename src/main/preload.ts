@@ -64,6 +64,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 
     config: {
         get: () => ipcRenderer.invoke(Shared.Ipc.Channels.ConfigGet),
+        save: (paths: Record<string, string>) => ipcRenderer.invoke(Shared.Ipc.Channels.ConfigSave, paths),
     },
 
     map: {

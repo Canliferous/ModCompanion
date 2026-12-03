@@ -29,6 +29,7 @@ export const Channels = {
     FileExists: "file_exists",
 
     ConfigGet: "config_get",
+    ConfigSave: "config_save",
 
     MapQueueEnqueue: "map_queue_enqueue",
     MapQueueUpdated: "map_queue_updated",

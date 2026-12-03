@@ -53,6 +53,32 @@ export const ConfigSystem = {
         return config;
     },
 
+    async savePaths(paths: Record<string, string>): Promise<boolean> {
+        const projectConfig = await _loadProjectConfig();
+
+        if (!projectConfig) return false;
+
+        try {
+            const rawCfg = await fs.readFile(projectConfig.cfgPath, "utf-8");
+            const cfgAny = JSON.parse(rawCfg);
+
+            cfgAny.paths = { ...paths };
+
+            await fs.writeFile(
+                projectConfig.cfgPath,
+                JSON.stringify(cfgAny, null, 4),
+                "utf-8",
+            );
+
+            config = { ...config, ...paths } as Shared.AppConfig.AppConfig;
+
+            return true;
+        } catch (e) {
+            Logger.error(Shared.Log.Channel.MainSystems, "Error saving project paths", e);
+            return false;
+        }
+    },
+
     async initConfigSystem(): Promise<boolean> {
         const projectConfig = await _loadProjectConfig();
 

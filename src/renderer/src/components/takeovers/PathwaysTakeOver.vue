@@ -117,14 +117,14 @@
             </UFormField>
 
             <UCollapsible>
-                <UButton label="Show app config" />
+                <UButton label="Show Project Config" />
                 <template #content>
                     <MTextArea class="w-200">{{ cfgString }}</MTextArea>
                 </template>
                 <UButton
-                    label="Save AppConfig"
+                    label="Save ProjectConfig"
                     icon="i-lucide-save"
-                    @click=""
+                    @click="saveAppConfig"
                 />
             </UCollapsible>
         </div>
@@ -182,8 +182,21 @@ async function handleSelectFile(target: keyof typeof paths): Promise<void>{
     if (folder) paths[target] = folder;
 }
 
-// async function saveAppConfig(): Promise<void> {
-// }
+async function saveAppConfig(): Promise<void> {
+    try {
+        const saved = await window.electronAPI.config.save({ ...paths });
+
+        if (saved) {
+            const config = await window.electronAPI.config.get();
+            cfgString.value = JSON.stringify(config, null, 4);
+            Logger.info(Shared.Log.Channel.Generic, "Yay Saved");
+        } else {
+            Logger.warning(Shared.Log.Channel.Generic, "Nope failed");
+        }
+    } catch (error) {
+        Logger.error(Shared.Log.Channel.Generic, "Nope error", error);
+    }
+}
 
 </script>
 
